@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive weather dashboard showing current weather by city.">
+  <meta name="theme-color" content="#101827">
+  <title>SkyCast | Weather Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-icon">☁</span> SkyCast</a>
+      <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+      <h1 id="page-title">Weather Dashboard</h1>
+      <p class="subtitle">Find current weather conditions for any city around the world.</p>
+    </section>
+
+    <form class="search-form" id="search-form" role="search">
+      <label class="visually-hidden" for="city-input">Enter a city name</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="city-input" name="city" type="text" placeholder="Search a city, e.g. Chennai" autocomplete="off" required>
+      <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+    </form>
+
+    <p class="message" id="message" role="status" aria-live="polite">Search for a city to see its current weather.</p>
+
+    <section class="weather-card" id="weather-card" aria-label="Current weather" hidden>
+      <div class="weather-heading">
+        <div>
+          <p class="eyebrow">CURRENT WEATHER</p>
+          <h2 id="city-name">—</h2>
+          <p class="date" id="local-date">—</p>
+        </div>
+        <div class="weather-symbol" id="weather-symbol" aria-hidden="true">☀️</div>
+      </div>
+
+      <div class="main-weather">
+        <div class="temperature"><span id="temperature">—</span><sup>°C</sup></div>
+        <div>
+          <p class="condition" id="condition">—</p>
+          <p class="feels-like">Feels like <strong id="feels-like">—</strong>°C</p>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <article class="metric">
+          <span class="metric-icon" aria-hidden="true">💧</span>
+          <div><p>Humidity</p><strong id="humidity">—</strong><small>%</small></div>
+        </article>
+        <article class="metric">
+          <span class="metric-icon" aria-hidden="true">🌬️</span>
+          <div><p>Wind speed</p><strong id="wind-speed">—</strong><small>km/h</small></div>
+        </article>
+        <article class="metric">
+          <span class="metric-icon" aria-hidden="true">🌡️</span>
+          <div><p>Pressure</p><strong id="pressure">—</strong><small>hPa</small></div>
+        </article>
+      </div>
+      <p class="updated" id="updated-at"></p>
+    </section>
+
+    <footer class="footer">
+      <p>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+      <p>SkyCast · Built with HTML, CSS and JavaScript</p>
+    </footer>
+  </main>
+</body>
+</html>
